@@ -1,0 +1,786 @@
+/* =========================================
+   Global Settings & Variables
+   ========================================= */
+:root {
+    --primary-orange: #FD6B22;
+    --black: #000000;
+    --dark-bg: #111827;
+    --card-dark: #0F172A;
+    --peach-border: #FFCCB6;
+    --white: #ffffff;
+    --text-gray: #6B7280;
+    --text-dark: #1F2937;
+    --font-main: 'Cairo', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    direction: rtl;
+    overflow-x: hidden;
+    background-color: var(--white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a { text-decoration: none; }
+ul { list-style: none; }
+
+/* =========================================
+   1. Header & Hero Section
+   ========================================= */
+.header-section {
+    background-color: var(--dark-bg);
+    color: white;
+    padding-bottom: 80px;
+    padding-top: 100px; /* لتعويض مساحة النافبار الثابت */
+    position: relative;
+}
+
+/* Sticky Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1000;
+    
+    background: rgba(17, 24, 39, 0.95);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+}
+
+.logo img { height: 40px; }
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    background: rgba(255,255,255,0.05);
+    padding: 10px 30px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-links a {
+    color: #D1D5DB;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+.nav-links a:hover, .nav-links a.active { color: white; }
+
+.btn-contact-nav {
+    background-color: var(--primary-orange);
+    color: var(--white);
+    border: 1px solid var(--white);
+    border-radius: 15px;
+    padding: 10px 28px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+.btn-contact-nav:hover {
+    background-color: #e05510;
+    border-color: #e05510;
+}
+
+/* Hero Content */
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 60px;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    line-height: 1.4;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+.hero-text p {
+    color: #9CA3AF;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.btn-primary-icon {
+    background: var(--primary-orange);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Hero Image & Messages */
+.hero-image-wrapper {
+    position: relative;
+    width: 400px; height: 400px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.hero-main-img-box {
+    width: 100%; height: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.hero-img { width: 100%; height: 100%; object-fit: cover; }
+
+.float-msg {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(8px);
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #1F2937;
+    display: flex; align-items: center; gap: 10px;
+    z-index: 10;
+    border: 1px solid rgba(253, 107, 34, 0.3);
+    min-width: 160px;
+}
+
+.msg-icon {
+    width: 32px; height: 32px;
+    background: #FFF0E6;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary-orange);
+}
+
+.pos-top-left { top: 40px; left: -30px; }
+.pos-right { top: 50%; right: -40px; transform: translateY(-50%); }
+.pos-bottom-center { bottom: -25px; left: 50%; transform: translateX(-50%); }
+
+/* =========================================
+   2. Projects Section
+   ========================================= */
+.projects-section {
+    padding: 100px 0;
+    position: relative;
+    background: radial-gradient(circle at 50% 30%, rgba(253, 107, 34, 0.06) 0%, rgba(255, 255, 255, 0) 60%), #FFFFFF;
+}
+
+.section-header { text-align: right; margin-bottom: 50px; }
+.section-header h2 { font-size: 2.5rem; color: var(--text-dark); margin-bottom: 10px; font-weight: 900; }
+.section-header p { color: var(--text-gray); }
+
+.projects-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px;
+}
+
+.project-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    transition: 0.3s;
+    border: 1px solid #F3F4F6;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover { transform: translateY(-5px); }
+
+.active-card {
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--black) 100%);
+    color: white;
+    border: none;
+    box-shadow: 0 15px 30px rgba(253, 107, 34, 0.25);
+    transform: scale(1.03);
+}
+
+.active-card h3, .active-card p { color: white !important; }
+.active-card .card-top-icon { background: rgba(255,255,255,0.15); color: white; }
+
+.card-top-icon {
+    width: 45px; height: 45px;
+    background: #FFF7ED; color: var(--primary-orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 15px; margin-left: auto; font-size: 1.1rem;
+}
+
+.project-card h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 800; color: var(--text-dark); }
+.project-card p { font-size: 0.9rem; line-height: 1.6; color: var(--text-gray); }
+
+/* =========================================
+   3. Start Project Section
+   ========================================= */
+.start-project-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
+}
+
+.sp-header-flex {
+    display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 50px;
+}
+.sp-text h2 { font-size: 2.5rem; color: var(--text-dark); font-weight: 900; }
+.sp-text p { color: var(--text-gray); max-width: 550px; margin-top: 10px; }
+
+.btn-orange-box {
+    background: var(--primary-orange); color: white;
+    padding: 12px 30px; border-radius: 8px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px; transition: 0.3s;
+}
+.btn-orange-box:hover { background-color: #e05510; }
+
+.sp-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+.sp-card {
+    background: white; padding: 35px 30px;
+    border-radius: 12px; position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: transform 0.3s;
+}
+.sp-card:hover { transform: translateY(-5px); }
+
+.sp-card.dark { background: var(--card-dark); color: white; }
+.sp-card.dark p { color: #9CA3AF; }
+.sp-card.dark h3 { color: white; }
+.sp-card.dark .read-more {
+    color: var(--primary-orange); margin-top: 20px;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-weight: 700; text-decoration: none;
+}
+
+.sp-icon {
+    width: 50px; height: 50px; background: var(--primary-orange);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    position: absolute; top: 30px; left: 30px;
+}
+.sp-icon i { color: white; font-size: 1.2rem; }
+
+.sp-card h3 { margin-top: 20px; margin-bottom: 10px; font-size: 1.4rem; font-weight: 800; }
+.sp-card p { font-size: 0.95rem; line-height: 1.7; color: var(--text-gray); }
+
+/* =========================================
+   4. Workshops Section
+   ========================================= */
+.workshops-section { padding: 100px 0; background: white; }
+.workshops-container { display: flex; align-items: center; justify-content: space-between; gap: 60px; }
+
+.ws-text { flex: 1; text-align: right; }
+.doodle-arrow {
+    position: absolute; top: -45px; right: 100px; width: 70px; opacity: 0.6;
+}
+.ws-desc { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 20px; }
+.ws-sub-desc { font-weight: 700; color: var(--text-dark); margin-bottom: 30px; }
+
+.ws-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 40px; }
+.ws-item { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #374151; }
+.orange-dot {
+    color: var(--primary-orange); background: #FFF7ED;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+}
+
+.ws-image-area {
+    flex: 1; display: flex; justify-content: center; align-items: center; padding: 30px;
+}
+.peach-frame {
+    position: relative; width: 450px; height: 450px;
+    border: 15px solid var(--peach-border); border-radius: 50px;
+    display: flex; align-items: center; justify-content: center;
+}
+.ws-main-img {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 35px; object-fit: cover; z-index: 1;
+}
+.avatar {
+    position: absolute; width: 75px; height: 75px;
+    border-radius: 50%; border: 5px solid white; z-index: 5;
+    object-fit: cover; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.fc-top { top: -40px; left: 50%; transform: translateX(-50%); }
+.fc-bottom { bottom: -40px; left: 40%; }
+.fc-left { top: 50%; left: -40px; transform: translateY(-50%); }
+.fc-right { top: 60%; right: -30px; width: 60px; height: 60px; }
+
+/* =========================================
+   Class for Bold Small Text (Partners/Blog)
+   ========================================= */
+.bold-desc {
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    color: var(--text-gray);
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+/* =========================================
+   5. Partners Section
+   ========================================= */
+.partners-section { padding: 80px 0; background-color: #FFF7ED; }
+.partners-section .section-header { text-align: right; margin-bottom: 40px; }
+.partners-section .section-header p { margin-right: 0; margin-left: auto; }
+
+.partners-grid {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: 20px 0;
+}
+.partner-circle {
+    width: 130px; height: 130px;
+    background-color: var(--primary-orange);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: white; font-size: 1.2rem; font-weight: 700;
+    transition: transform 0.3s;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px rgba(253, 107, 34, 0.2);
+}
+.partner-circle i { font-size: 2rem; margin-bottom: 5px; }
+.partner-circle:hover { transform: scale(1.1); }
+
+/* =========================================
+   6. Blog Section
+   ========================================= */
+.blog-section { padding: 100px 0; background-color: white; }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+.blog-card {
+    background: white; border-radius: 16px; overflow: hidden; transition: 0.3s;
+}
+.blog-card:hover { transform: translateY(-5px); }
+
+.blog-img-box {
+    width: 100%; height: 220px; border-radius: 16px;
+    overflow: hidden; margin-bottom: 20px;
+}
+.blog-img-box img {
+    width: 100%; height: 100%; object-fit: cover; transition: 0.3s;
+}
+.blog-card:hover .blog-img-box img { transform: scale(1.05); }
+
+/* Right Alignment for Blog Content */
+.blog-content { text-align: right; padding: 0 5px; }
+
+.blog-date {
+    display: block; color: var(--primary-orange);
+    font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;
+}
+.blog-content h3 {
+    font-size: 1.3rem; color: var(--text-dark); margin-bottom: 10px; font-weight: 800;
+}
+.blog-content p {
+    color: var(--text-gray); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;
+}
+.blog-tag {
+    display: inline-block; background-color: #FFE4E6; color: #F43F5E;
+    padding: 6px 20px; border-radius: 50px; font-size: 0.8rem; font-weight: 700;
+}
+
+/* =========================================
+   7. Footer Section
+   ========================================= */
+/* =========================================
+   تنسيقات الفوتر (Footer Styles)
+   ========================================= */
+
+/* متغيرات الألوان (إذا لم تكن مضافة مسبقاً) */
+:root {
+    --primary-orange: #FD6B22;
+    --footer-bg: #0F172A; /* لون خلفية كحلي داكن جداً */
+    --white: #ffffff;
+    --text-gray: #9CA3AF;
+}
+
+.main-footer {
+    background-color: var(--footer-bg);
+    color: var(--white);
+    padding: 70px 0 30px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 50px;
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+}
+
+/* الكونتينر الأساسي */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* تنسيق المحتوى العلوي (3 أعمدة) */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+/* 1. عمود الشعار (يمين) */
+.brand-column {
+    flex: 1.2;
+    min-width: 300px;
+}
+.logo-text {
+    color: var(--primary-orange);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+}
+.footer-desc {
+    color: var(--text-gray);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    max-width: 350px;
+}
+
+/* 2. عمود الروابط (وسط) */
+.links-column {
+    flex: 1;
+    display: flex;
+    justify-content: center; /* توسيط الروابط */
+    gap: 60px;
+    padding-top: 10px;
+}
+.link-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.link-group a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: 0.3s;
+    font-weight: 500;
+}
+.link-group a:hover {
+    color: var(--primary-orange);
+    transform: translateX(-5px); /* حركة بسيطة عند الهوفر */
+}
+
+/* 3. عمود التواصل (يسار) */
+.contact-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* محاذاة العناصر لليسار */
+    gap: 25px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    width: 100%;
+}
+
+.contact-item .icon {
+    width: 45px; height: 45px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+.contact-item:hover .icon {
+    background-color: var(--primary-orange);
+}
+
+.contact-item .info {
+    text-align: left; /* النصوص محاذاتها لليسار */
+}
+.contact-item .info h3 {
+    color: var(--white);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+    text-align: right; /* عنوان "الهاتف" يبقى يمين */
+}
+.contact-item .info p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    margin: 0;
+    text-align: right;
+}
+
+/* الخط الفاصل */
+.footer-divider {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+}
+
+/* الجزء السفلي (الحقوق والأيقونات) */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse; /* لعكس الترتيب: الأيقونات يمين، الحقوق يسار */
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+.social-icons a {
+    width: 35px; height: 35px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    color: var(--white);
+    transition: 0.3s;
+}
+.social-icons a:hover {
+    background: var(--primary-orange);
+    transform: translateY(-3px);
+}
+
+.copyrights p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+/* =========================================
+   تنسيقات الفوتر (Footer Styles)
+   ========================================= */
+
+/* متغيرات الألوان (إذا لم تكن مضافة مسبقاً) */
+:root {
+    --primary-orange: #FD6B22;
+    --footer-bg: #0F172A; /* لون خلفية كحلي داكن جداً */
+    --white: #ffffff;
+    --text-gray: #9CA3AF;
+}
+
+.main-footer {
+    background-color: var(--footer-bg);
+    color: var(--white);
+    padding: 70px 0 30px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 50px;
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+}
+
+/* الكونتينر الأساسي */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* تنسيق المحتوى العلوي (3 أعمدة) */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+/* 1. عمود الشعار (يمين) */
+.brand-column {
+    flex: 1.2;
+    min-width: 300px;
+}
+.logo-text {
+    color: var(--primary-orange);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+}
+.footer-desc {
+    color: var(--text-gray);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    max-width: 350px;
+}
+
+/* 2. عمود الروابط (وسط) */
+.links-column {
+    flex: 1;
+    display: flex;
+    justify-content: center; /* توسيط الروابط */
+    gap: 60px;
+    padding-top: 10px;
+}
+.link-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.link-group a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: 0.3s;
+    font-weight: 500;
+}
+.link-group a:hover {
+    color: var(--primary-orange);
+    transform: translateX(-5px); /* حركة بسيطة عند الهوفر */
+}
+
+/* 3. عمود التواصل (يسار) */
+.contact-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* محاذاة العناصر لليسار */
+    gap: 25px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    width: 100%;
+}
+
+.contact-item .icon {
+    width: 45px; height: 45px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+.contact-item:hover .icon {
+    background-color: var(--primary-orange);
+}
+
+.contact-item .info {
+    text-align: left; /* النصوص محاذاتها لليسار */
+}
+.contact-item .info h3 {
+    color: var(--white);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+    text-align: right; /* عنوان "الهاتف" يبقى يمين */
+}
+.contact-item .info p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    margin: 0;
+    text-align: right;
+}
+
+/* الخط الفاصل */
+.footer-divider {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 30px;
+}
+
+/* الجزء السفلي (الحقوق والأيقونات) */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse; /* لعكس الترتيب: الأيقونات يمين، الحقوق يسار */
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+.social-icons a {
+    width: 35px; height: 35px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    color: var(--white);
+    transition: 0.3s;
+}
+.social-icons a:hover {
+    background: var(--primary-orange);
+    transform: translateY(-3px);
+}
+
+.copyrights p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   التجاوب مع الشاشات الصغيرة (Mobile)
+   ========================================= */
+@media (max-width: 992px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+    .brand-column, .links-column, .contact-column {
+        width: 100%;
+        align-items: center; /* توسيط كل شيء */
+    }
+    .contact-item {
+        justify-content: center; /* توسيط عناصر الاتصال */
+        flex-direction: row-reverse; /* لترتيب الأيقونة بجانب النص بشكل صحيح */
+    }
+    .contact-item .info, .contact-item .info h3, .contact-item .info p {
+        text-align: center; /* توسيط النصوص */
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+/* =========================================
+   Responsive Design
+   ========================================= */
+@media (max-width: 1100px) {
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-image-wrapper { width: 100%; max-width: 400px; height: 400px; }
+    .pos-right { right: -20px; } .pos-top-left { left: -20px; }
+}
+
+@media (max-width: 992px) {
+    .navbar { padding: 15px 20px; flex-direction: column; gap: 20px; position: relative; } /* إلغاء التثبيت في الموبايل إذا رغبت، أو إبقاؤه */
+    .header-section { padding-top: 20px; }
+    .nav-links { flex-direction: column; width: 100%; text-align: center; margin-bottom: 20px; }
+    .hero-content { flex-direction: column; text-align: center; }
+    .hero-text { margin-bottom: 50px; }
+    .sp-header-flex { flex-direction: column; gap: 20px; }
+    .sp-cards-grid { grid-template-columns: 1fr; }
+    .workshops-container { flex-direction: column; }
+    .peach-frame { width: 320px; height: 320px; }
+    .partners-grid { justify-content: center; }
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+    
+    .footer-content { flex-direction: column; text-align: center; }
+    .footer-brand { margin: 0 auto; }
+    .social-links { justify-content: center; }
+    .footer-links-group { justify-content: center; width: 100%; margin: 20px 0; }
+    .footer-contact { text-align: center; width: 100%; }
+    .contact-item { justify-content: center; flex-direction: row; }
+    .footer-bottom { flex-direction: column; gap: 10px; }
+}
+
+@media (max-width: 600px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .partner-circle { width: 100px; height: 100px; font-size: 0.9rem; }
+}
